@@ -4,12 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
-// .figma/make/site.json is optional: fall back to defaults when it is absent
-// (e.g. when the repo was uploaded without its dot-folders).
-const siteConfigurationPath = path.resolve(__dirname, '.figma/make/site.json')
-const siteConfiguration: FigmaSiteConfiguration = fs.existsSync(siteConfigurationPath)
-  ? JSON.parse(fs.readFileSync(siteConfigurationPath, 'utf8'))
-  : {}
+import siteConfiguration from './.figma/make/site.json'
 
 
 // Vite config — https://vitejs.dev/config/
