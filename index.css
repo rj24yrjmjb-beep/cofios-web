@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Poiret+One&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: 'Poiret One', 'Be Vietnam Pro', sans-serif;
+  --color-forest: #3e4f2b;
+  --color-olive: #58744b;
+  --color-nature: #a0c485;
+  --color-lime: #dcffbf;
+  --color-paper: #f5f8f2;
+  --color-soft: #edf3e7;
+  --color-ink: #273321;
+  --color-muted: #74816d;
+  --color-line: #dfe8d8;
+  --color-ok: #3f7d4e;
+  --color-warn: #a9781f;
+  --color-bad: #b4483f;
+  --color-warn-bg: #f7efd9;
+  --color-bad-bg: #f8e4e1;
+  --color-ok-bg: #dcefd0;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #e4ecdc;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input,
+  textarea,
+  select {
+    outline: none;
+  }
+  ::placeholder {
+    color: #9aa693;
+  }
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.58) 100%);
+  backdrop-filter: blur(28px) saturate(1.7) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7) brightness(1.04);
+  border: 0.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -1px 0 rgba(88, 116, 75, 0.06) inset,
+    0 1px 2px rgba(39, 51, 33, 0.05),
+    0 14px 32px -18px rgba(39, 51, 33, 0.28);
+}
+@utility glass-dark {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 0.5px solid rgba(220, 255, 191, 0.3);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 8px 20px -12px rgba(0, 0, 0, 0.35);
+}
+@utility solid {
+  background: #fff;
+  border: 0.5px solid rgba(39, 51, 33, 0.07);
+  box-shadow:
+    0 1px 2px rgba(39, 51, 33, 0.04),
+    0 12px 28px -18px rgba(39, 51, 33, 0.3);
+}
+@utility hero-bg {
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(160, 196, 133, 0.5) 0%, transparent 60%),
+    linear-gradient(160deg, #34452a 0%, #3e4f2b 45%, #4f6a43 100%);
+}
+@utility screen-bg {
+  background:
+    radial-gradient(80% 36% at 100% 0%, rgba(160, 196, 133, 0.28) 0%, transparent 70%),
+    radial-gradient(70% 40% at 0% 60%, rgba(220, 255, 191, 0.45) 0%, transparent 70%),
+    #f4f7f1;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes screen-back {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(160, 196, 133, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(160, 196, 133, 0);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.anim-in {
+  animation: screen-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-back {
+  animation: screen-back 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-up {
+  animation: fade-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-pop {
+  animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.skeleton {
+  background: linear-gradient(90deg, #e6eedf 0%, #f3f8ee 50%, #e6eedf 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+.dot-live {
+  animation: pulse-ring 1.6s infinite;
+}
